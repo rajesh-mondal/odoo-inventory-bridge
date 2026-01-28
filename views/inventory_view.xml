@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_inventory_import_list" model="ir.ui.view">
+        <field name="name">inventory.import.list</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Imports">
+                <field name="name"/>
+                <field name="item_count"/>
+                <field name="avg_value"/>
+                <field name="last_sync"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_inventory_import_form" model="ir.ui.view">
+        <field name="name">inventory.import.form</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <form string="Inventory Statistics Viewer">
+                <header>
+                    <button name="action_import_data" string="Import from Symfony" type="object" class="oe_highlight" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Inventory Title"/></h1>
+                    </div>
+                    <group>
+                        <group string="Configuration">
+                            <field name="api_token" password="True"/>
+                            <field name="last_sync"/>
+                        </group>
+                        <group string="Aggregated Results">
+                            <field name="item_count"/>
+                            <field name="avg_value"/>
+                            <field name="max_value"/>
+                            <field name="min_value"/>
+                            <field name="popular_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inventory_import" model="ir.actions.act_window">
+        <field name="name">Symfony Inventories</field>
+        <field name="res_model">inventory.import</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_symfony_bridge_root" name="Symfony Bridge" web_icon="base,static/description/icon.png" sequence="1"/>
+    <menuitem id="menu_inventory_import" name="Inventory Viewer" parent="menu_symfony_bridge_root" action="action_inventory_import" sequence="10"/>
+</odoo>
